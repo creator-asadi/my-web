@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ابوالفضل · Abolfazl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Vazirmatn:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* Language: Persian gets its own font stack; hide the other language */
+      html[lang="fa"] { --sans: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif; }
+      html[lang="fa"] [data-l="en"], html[lang="en"] [data-l="fa"] { display: none !important; }
+      html[dir="rtl"] .timeline__what ul { padding-left: 0; padding-right: 18px; }
+      @media (max-width: 899px) {
+        html[dir="rtl"] .timeline__what, html[dir="rtl"] .timeline > li > p:last-child { padding-left: 0; padding-right: 20px; }
+      }
+
+      @property --x-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+      /* Dark theme, always: deep navy-indigo with neon accents */
+      html:root, html:root[data-theme] {
+        color-scheme: dark;
+        --text-primary: #f3f1ff;
+        --text-secondary: #b4b0d0;
+        --fill-primary: #f3f1ff;
+        --text-primary-on: #0b0a1d;
+        --fill-primary-on: #07061a;
+        --fill-tertiary: #15133a;
+        --stroke-primary: #ffffff2e;
+        --stroke-secondary: #ffffff17;
+        --x-violet: #a78bfa;
+        --x-pink: #f472b6;
+        --x-orange: #fb923c;
+        --x-teal: #22d3ee;
+        --x-green: #4ade80;
+        --x-blue: #60a5fa;
+        --x-yellow: #facc15;
+        --x-rainbow: conic-gradient(from var(--x-angle), var(--x-violet), var(--x-pink), var(--x-orange), var(--x-yellow), var(--x-teal), var(--x-blue), var(--x-violet));
+        --x-glass: color-mix(in srgb, #1b1846 62%, transparent);
+        background: var(--fill-primary-on);
+      }
+      body { padding-top: 64px; background: transparent; color: var(--text-primary); }
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background:
+          radial-gradient(42rem 30rem at 100% 0%, color-mix(in srgb, var(--x-pink) 18%, transparent), transparent 70%),
+          radial-gradient(38rem 32rem at 0% 40%, color-mix(in srgb, var(--x-teal) 14%, transparent), transparent 70%),
+          radial-gradient(34rem 26rem at 80% 100%, color-mix(in srgb, var(--x-violet) 20%, transparent), transparent 70%),
+          linear-gradient(180deg, #0b0a24, #07061a 60%, #0a0720);
+      }
+      ::selection { background: color-mix(in srgb, var(--x-pink) 45%, transparent); color: #fff; }
+      .head__eyebrow { color: var(--x-teal); letter-spacing: 0.04em; }
+      .head h2 { text-shadow: 0 0 24px color-mix(in srgb, var(--x-violet) 35%, transparent); }
+      .link { color: var(--text-primary); text-decoration-color: var(--x-pink); }
+      .link:hover { color: var(--x-pink); }
+      .breakdown {
+        padding: 6px 22px; border-radius: var(--r-m); background: var(--x-glass);
+        border: 1px solid color-mix(in srgb, var(--x-teal) 30%, transparent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+      }
+      .breakdown dd { color: var(--x-teal); }
+      .timeline > li.is-current .timeline__when { color: var(--x-orange); }
+
+      /* Fixed language switcher */
+      .x-lang {
+        position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 50%; transform: translateX(-50%);
+        z-index: 30; display: flex; gap: 4px; padding: 4px;
+        border-radius: var(--r-pill); box-shadow: 0 10px 30px #0008, 0 0 24px color-mix(in srgb, var(--x-violet) 25%, transparent);
+        background: color-mix(in srgb, #12103a 80%, transparent); border: 1px solid color-mix(in srgb, var(--x-violet) 40%, transparent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+      }
+      .x-lang button {
+        min-height: var(--tap); min-width: 88px; padding: 0 16px; border: 0; border-radius: var(--r-pill);
+        background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer;
+      }
+      .x-lang button[data-lang="fa"] { font-family: "Vazirmatn", Tahoma, system-ui, sans-serif; }
+      .x-lang button[data-lang="en"] { font-family: "Geist", system-ui, sans-serif; }
+      .x-lang button[aria-pressed="true"] { background: #7c3aed linear-gradient(120deg, #7c3aed, #c0267a); color: #fff; box-shadow: 0 0 16px color-mix(in srgb, var(--x-pink) 50%, transparent); }
+      .x-lang :focus-visible { outline-color: var(--x-teal); }
+
+      /* First-visit language picker */
+      .x-pick {
+        position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--gutter);
+        background: color-mix(in srgb, #05041a 70%, transparent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+      }
+      .x-pick[hidden] { display: none; }
+      .x-pick__card {
+        width: min(400px, 100%); display: grid; gap: 18px; justify-items: center; text-align: center;
+        padding: 28px 22px 22px; border-radius: var(--r-xl); background: #12103a linear-gradient(160deg, #1a1650, #0d0b2a);
+        border: 1px solid color-mix(in srgb, var(--x-violet) 45%, transparent);
+        box-shadow: 0 20px 60px #000a, 0 0 50px color-mix(in srgb, var(--x-violet) 30%, transparent);
+      }
+      .x-pick__card .x-avatar { width: 96px; padding: 3px; }
+      .x-pick__title { font: var(--type-heading); display: grid; gap: 2px; }
+      .x-pick__title span:first-child { font-family: "Vazirmatn", Tahoma, system-ui, sans-serif; }
+      .x-pick__title span:last-child { font-family: "Geist", system-ui, sans-serif; color: var(--text-secondary); font-size: var(--size-body); }
+      .x-pick__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+      .x-pick__opts button {
+        min-height: 64px; border: 0; border-radius: var(--r-m); cursor: pointer; color: #fff;
+        font: var(--weight-medium) 18px/1.2 var(--sans); transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-pick__opts button:active { transform: scale(0.97); }
+      .x-pick__opts [data-lang="fa"] { background: #7c3aed linear-gradient(135deg, #7c3aed, #be185d); font-family: "Vazirmatn", Tahoma, system-ui, sans-serif; box-shadow: 0 0 22px color-mix(in srgb, var(--x-pink) 40%, transparent); }
+      .x-pick__opts [data-lang="en"] { background: #1d4ed8 linear-gradient(135deg, #0e7490, #1d4ed8); font-family: "Geist", system-ui, sans-serif; box-shadow: 0 0 22px color-mix(in srgb, var(--x-teal) 40%, transparent); }
+
+      /* Hero */
+      .x-hero {
+        position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-xl);
+        box-shadow: 0 24px 70px #000b, 0 0 0 1px color-mix(in srgb, var(--x-violet) 35%, transparent), 0 0 60px color-mix(in srgb, var(--x-violet) 22%, transparent);
+        color: #fff; padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
+        display: grid; gap: 24px; align-items: center;
+        background: #110d33 linear-gradient(125deg, #0d0b2c, #1c1052 30%, #2a0f4a 55%, #0b1d3d 80%, #0d0b2c);
+        background-size: 300% 300%;
+        animation: x-pan 18s ease-in-out infinite alternate;
+      }
+      .x-hero::before, .x-hero::after { content: ""; position: absolute; border-radius: 50%; z-index: -1; filter: blur(24px); }
+      .x-hero::before { width: 380px; height: 380px; inset-inline-end: -100px; top: -140px; background: radial-gradient(circle, color-mix(in srgb, var(--x-pink) 55%, transparent), transparent 70%); animation: x-float 12s ease-in-out infinite alternate; }
+      .x-hero::after { width: 420px; height: 420px; inset-inline-start: -160px; bottom: -220px; background: radial-gradient(circle, color-mix(in srgb, var(--x-teal) 50%, transparent), transparent 70%); animation: x-float 14s ease-in-out infinite alternate-reverse; }
+      @media (min-width: 760px) { .x-hero { grid-template-columns: auto minmax(0, 1fr); gap: 40px; } }
+      .x-avatar {
+        position: relative; width: clamp(150px, 40vw, 220px); aspect-ratio: 1; border-radius: 50%; padding: 5px;
+        background: var(--x-rainbow); justify-self: center;
+        box-shadow: 0 0 30px color-mix(in srgb, var(--x-violet) 60%, transparent), 0 0 70px color-mix(in srgb, var(--x-pink) 35%, transparent);
+        animation: x-spin 8s linear infinite;
+      }
+      .x-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; border-radius: 50%; border: 4px solid #0b0a24; background: #0b0a24; }
+      .x-hero__copy { display: grid; gap: 12px; justify-items: start; }
+      @media (max-width: 759px) { .x-hero__copy { justify-items: center; text-align: center; } }
+      .x-hero__eyebrow {
+        padding: 6px 12px; border-radius: var(--r-pill); font: var(--type-label); color: #e9e4ff;
+        background: color-mix(in srgb, #ffffff 8%, transparent); border: 1px solid color-mix(in srgb, var(--x-violet) 55%, transparent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+      }
+      .x-hero h1 {
+        font: var(--weight-bold) clamp(40px, 9vw, 68px)/1.15 var(--sans); letter-spacing: 0; padding-block: 4px;
+        color: #f3f1ff;
+        background: linear-gradient(90deg, #c4b5fd, #f9a8d4, #fdba74, #67e8f9, #c4b5fd) 0 0 / 200% 100%;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 18px color-mix(in srgb, var(--x-pink) 45%, transparent));
+        animation: x-shine 8s linear infinite;
+      }
+      .x-hero__title { font: var(--type-lede); max-width: 36ch; color: #dcd8f5; }
+      .x-hero__tag {
+        font: var(--weight-medium) var(--size-prose)/1.5 var(--sans); padding: 4px 14px; border-radius: var(--r-pill);
+        color: #fde7c8; background: color-mix(in srgb, var(--x-orange) 14%, transparent); border: 1px solid color-mix(in srgb, var(--x-orange) 45%, transparent);
+      }
+      .x-hero__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+      @media (max-width: 759px) { .x-hero__btns { justify-content: center; } }
+      .x-hero__btns a {
+        --c: var(--x-violet);
+        display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--r-pill);
+        background: color-mix(in srgb, #ffffff 7%, transparent); color: #fff; font: var(--type-body-strong); text-decoration: none;
+        border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+        box-shadow: 0 0 18px color-mix(in srgb, var(--c) 25%, transparent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out);
+      }
+      .x-hero__btns a:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 55%, transparent); }
+      .x-hero__btns a:focus-visible { outline-color: #fff; }
+      .x-hero__btns svg { width: 18px; height: 18px; flex: none; color: var(--c); }
+      .x-hero__btns .x-tg { --c: var(--x-teal); }
+      .x-hero__btns .x-ig { --c: var(--x-pink); }
+      .x-hero__btns .x-em { --c: var(--x-orange); }
+
+      /* Glass cards with a colored edge and hover glow */
+      .x-glow > div {
+        --c: var(--x-violet);
+        position: relative; background: var(--x-glass);
+        border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+      }
+      .x-glow > div:nth-child(1) { --c: var(--x-orange); }
+      .x-glow > div:nth-child(2) { --c: var(--x-violet); }
+      .x-glow > div:nth-child(3) { --c: var(--x-teal); }
+      .x-glow--contact > div:nth-child(1) { --c: var(--x-blue); }
+      .x-glow--contact > div:nth-child(2) { --c: var(--x-pink); }
+      .x-glow--contact > div:nth-child(3) { --c: var(--x-orange); }
+      .x-glow > div:hover {
+        transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 75%, transparent);
+        box-shadow: 0 14px 40px #0008, 0 0 32px color-mix(in srgb, var(--c) 35%, transparent);
+      }
+
+      /* Colored icon badges inside cards */
+      .x-ico {
+        display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: var(--r-s);
+        color: #fff; font-size: 22px; box-shadow: 0 0 22px color-mix(in srgb, var(--c, var(--x-violet)) 45%, transparent);
+      }
+      .x-ico svg { width: 24px; height: 24px; }
+      .x-ico--1 { background: #b8215f linear-gradient(135deg, #c2410c, #b8215f); }
+      .x-ico--2 { background: #4f3bd6 linear-gradient(135deg, var(--x-violet), #1d55d6); }
+      .x-ico--3 { background: #087a5a linear-gradient(135deg, #087f8e, #0f7a45); }
+      .x-ico--tg { background: #1b6fc0 linear-gradient(135deg, #1d84c4, #1660b0); }
+      .x-ico--ig { background: #a8236b linear-gradient(135deg, #c2410c, #b8215f, #7a2fa8); }
+      .x-ico--em { background: #b5470c linear-gradient(135deg, #c2410c, #a35a00); }
+
+      /* Skill chips */
+      .x-skills { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+      .x-skills li {
+        --c: var(--x-violet);
+        display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px; border-radius: var(--r-pill);
+        font: var(--type-body-strong); color: #fff; direction: ltr;
+        background: color-mix(in srgb, var(--c) 16%, transparent); border: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+        box-shadow: 0 0 16px color-mix(in srgb, var(--c) 30%, transparent), inset 0 0 12px color-mix(in srgb, var(--c) 12%, transparent);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
+      }
+      .x-skills li:hover { transform: translateY(-2px); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 60%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 20%, transparent); }
+      .x-skills li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+      .x-skills li:nth-child(2) { --c: var(--x-blue); }
+      .x-skills li:nth-child(3) { --c: var(--x-orange); }
+      .x-skills li:nth-child(4) { --c: var(--x-pink); }
+      .x-skills li:nth-child(5) { --c: var(--x-teal); background: transparent; border-style: dashed; direction: inherit; }
+
+      .x-ltr { direction: ltr; unicode-bidi: isolate; }
+
+      /* Motion */
+      @keyframes x-spin { to { --x-angle: 360deg; } }
+      @keyframes x-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+      @keyframes x-float { from { transform: translate(0, 0) scale(1); } to { transform: translate(-30px, 30px) scale(1.15); } }
+      @keyframes x-shine { to { background-position: -200% 0; } }
+      .x-anim .x-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+      .x-anim .x-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .x-hero, .x-hero::before, .x-hero::after, .x-avatar, .x-hero h1 { animation: none; }
+        .x-anim .x-reveal { opacity: 1; transform: none; transition: none; }
+        .x-glow > div, .x-skills li, .x-hero__btns a { transition: none; }
+        .x-glow > div:hover, .x-skills li:hover, .x-hero__btns a:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="x-lang glass" aria-label="Language / زبان">
+      <button type="button" data-lang="fa" aria-pressed="true" lang="fa">فارسی</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
+    </nav>
+
+    <div class="x-pick" id="picker" role="dialog" aria-modal="true" aria-labelledby="pick-title">
+      <div class="x-pick__card">
+        <div class="x-avatar"><img src="abolfazl-portrait.jpg" alt="" /></div>
+        <p class="x-pick__title" id="pick-title"><span lang="fa">سلام! زبان را انتخاب کنید</span><span lang="en">Hi! Choose your language</span></p>
+        <div class="x-pick__opts">
+          <button type="button" data-lang="fa" lang="fa">فارسی</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="top">
+      <main class="main">
+        <section class="x-hero" aria-labelledby="name">
+          <div class="x-avatar">
+            <img src="abolfazl-portrait.jpg" alt="Portrait of Abolfazl" data-alt-fa="تصویر ابوالفضل" data-alt-en="Portrait of Abolfazl" />
+          </div>
+          <div class="x-hero__copy">
+            <p class="x-hero__eyebrow"><span data-l="fa">سلام، خوش آمدید 👋</span><span data-l="en">Hello, welcome 👋</span></p>
+            <h1 id="name"><span data-l="fa">ابوالفضل</span><span data-l="en">Abolfazl</span></h1>
+            <p class="x-hero__title">
+              <span data-l="fa">تعمیرکار موبایل، برنامه‌نویس و توسعه‌دهنده‌ی وب</span>
+              <span data-l="en">Mobile repair technician, programmer &amp; web developer</span>
+            </p>
+            <p class="x-hero__tag"><span data-l="fa">«آفریده شده بدون محدودیت»</span><span data-l="en">“Created without limitations”</span></p>
+            <div class="x-hero__btns">
+              <a class="x-tg" href="https://t.me/dnitk" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg>
+                <span data-l="fa">تلگرام</span><span data-l="en">Telegram</span>
+              </a>
+              <a class="x-ig" href="https://instagram.com/abuli.as" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                <span data-l="fa">اینستاگرام</span><span data-l="en">Instagram</span>
+              </a>
+              <a class="x-em" href="mailto:abolfazl.asadi.work@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                <span data-l="fa">ایمیل</span><span data-l="en">Email</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="about">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="fa">درباره‌ی من</span><span data-l="en">About</span></p>
+            <h2><span data-l="fa">از اهواز، با کد و پیچ‌گوشتی.</span><span data-l="en">From Ahvaz, with code and a screwdriver.</span></h2>
+          </div>
+          <div class="pair">
+            <div class="prose">
+              <p data-l="fa">ابوالفضل هستم، از اهواز. از سال ۲۰۱۸ در تلگرام ربات‌های کاربری برای مشتریان روس و بین‌المللی می‌سازم. در کنار برنامه‌نویسی و توسعه‌ی وب، تعمیرات موبایل هم انجام می‌دهم.</p>
+              <p data-l="en">I'm Abolfazl, based in Ahvaz, Iran. Since 2018 I've been building Telegram user bots for Russian and international clients. Alongside programming and web development, I also repair mobile phones.</p>
+            </div>
+            <div class="breakdown">
+              <dl>
+                <div class="row"><dt><span data-l="fa">محل زندگی</span><span data-l="en">Location</span></dt><dd><span data-l="fa">اهواز، ایران</span><span data-l="en">Ahvaz, Iran</span></dd></div>
+                <div class="row"><dt><span data-l="fa">زبان‌ها</span><span data-l="en">Languages</span></dt><dd><span data-l="fa">فارسی، انگلیسی</span><span data-l="en">Persian, English</span></dd></div>
+                <div class="row"><dt><span data-l="fa">تحصیلات</span><span data-l="en">Education</span></dt><dd><span data-l="fa">مهندسی برق</span><span data-l="en">Electrical Engineering</span></dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="services">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="fa">خدمات</span><span data-l="en">What I do</span></p>
+            <h2><span data-l="fa">سه کار، یک نفر.</span><span data-l="en">Three crafts, one person.</span></h2>
+          </div>
+          <div class="cards x-glow">
+            <div>
+              <span class="x-ico x-ico--1" aria-hidden="true">📱</span>
+              <h3><span data-l="fa">تعمیرات موبایل</span><span data-l="en">Mobile repair</span></h3>
+            </div>
+            <div>
+              <span class="x-ico x-ico--2" aria-hidden="true">🤖</span>
+              <h3><span data-l="fa">برنامه‌نویسی و ساخت ربات تلگرام</span><span data-l="en">Programming &amp; Telegram bots</span></h3>
+            </div>
+            <div>
+              <span class="x-ico x-ico--3" aria-hidden="true">🌐</span>
+              <h3><span data-l="fa">توسعه‌ی وب</span><span data-l="en">Web development</span></h3>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="skills">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="fa">مهارت‌ها</span><span data-l="en">Skills</span></p>
+            <h2><span data-l="fa">ابزارهایی که با آن‌ها می‌سازم.</span><span data-l="en">The tools I build with.</span></h2>
+          </div>
+          <ul class="x-skills">
+            <li>PHP</li>
+            <li>Python</li>
+            <li>HTML</li>
+            <li>CSS / JavaScript</li>
+            <li><span data-l="fa">و بیشتر</span><span data-l="en">and more</span></li>
+          </ul>
+        </section>
+
+        <section class="section" id="experience">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="fa">سوابق</span><span data-l="en">Experience</span></p>
+            <h2><span data-l="fa">از ۲۰۱۸ در حال ساختن.</span><span data-l="en">Building since 2018.</span></h2>
+          </div>
+          <ol class="timeline">
+            <li class="is-current">
+              <p class="timeline__when"><span data-l="fa">۲۰۱۸ تا امروز</span><span data-l="en">2018 – Present</span></p>
+              <div class="timeline__what">
+                <span data-l="fa">سازنده‌ی ربات‌های کاربری تلگرام برای مشتریان روس و خارجی</span>
+                <span data-l="en">Telegram user-bot developer for Russian and international clients</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="contact">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="fa">تماس</span><span data-l="en">Contact</span></p>
+            <h2><span data-l="fa">پیام بدهید، جواب می‌دهم.</span><span data-l="en">Send a message, I'll reply.</span></h2>
+          </div>
+          <div class="cards x-glow x-glow--contact">
+            <div>
+              <span class="x-ico x-ico--tg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg></span>
+              <h3><span data-l="fa">تلگرام</span><span data-l="en">Telegram</span></h3>
+              <p><a class="link x-ltr" href="https://t.me/dnitk" target="_blank" rel="noopener">@dnitk</a></p>
+            </div>
+            <div>
+              <span class="x-ico x-ico--ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <h3><span data-l="fa">اینستاگرام</span><span data-l="en">Instagram</span></h3>
+              <p><a class="link x-ltr" href="https://instagram.com/abuli.as" target="_blank" rel="noopener">@abuli.as</a></p>
+            </div>
+            <div>
+              <span class="x-ico x-ico--em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <h3><span data-l="fa">ایمیل</span><span data-l="en">Email</span></h3>
+              <p><a class="link x-ltr" href="mailto:abolfazl.asadi.work@gmail.com">abolfazl.asadi.work@gmail.com</a></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p><span data-l="fa">© ۲۰۲۶ ابوالفضل</span><span data-l="en">© 2026 Abolfazl</span></p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var picker = document.getElementById("picker");
+        var titles = { fa: "ابوالفضل · تعمیرکار موبایل و برنامه‌نویس", en: "Abolfazl · Mobile repair & programmer" };
+        var portrait = document.querySelector(".x-hero .x-avatar img");
+        function setLang(l) {
+          root.lang = l;
+          root.dir = l === "fa" ? "rtl" : "ltr";
+          document.title = titles[l];
+          portrait.alt = portrait.getAttribute("data-alt-" + l);
+          document.querySelectorAll(".x-lang button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false");
+          });
+        }
+        function closePicker() {
+          picker.hidden = true;
+          document.querySelector('.x-lang button[aria-pressed="true"]').focus({ preventScroll: true });
+        }
+        document.querySelectorAll("[data-lang]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            setLang(b.dataset.lang);
+            if (!picker.hidden && picker.contains(b)) closePicker();
+          });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !picker.hidden) closePicker();
+        });
+        setLang("fa");
+        picker.querySelector("button").focus({ preventScroll: true });
+
+        // Keep the page dark, and fade sections in on scroll
+        root.setAttribute("data-theme", "dark");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce && "IntersectionObserver" in window) {
+          var items = document.querySelectorAll(".main > .section .head, .main > .section .pair, .main > .section .cards > div, .main > .section .x-skills, .main > .section .timeline");
+          items.forEach(function (el, i) { el.classList.add("x-reveal"); el.style.transitionDelay = (el.parentElement.classList.contains("cards") ? Array.prototype.indexOf.call(el.parentElement.children, el) * 90 : 0) + "ms"; });
+          root.classList.add("x-anim");
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add("is-in"); io.unobserve(t); setTimeout(function () { t.style.transitionDelay = ""; }, 1100); } });
+          }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+          items.forEach(function (el) { io.observe(el); });
+        }
+      })();
+    </script>
+  </body>
+</html>
